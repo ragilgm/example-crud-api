@@ -1,14 +1,8 @@
 package com.example.crud_api.entity;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Setter
@@ -23,5 +17,7 @@ public class User {
     private String fullName;
     private String lastname;
     private Integer age;
+    private String status;
+    private Boolean isDel = Boolean.FALSE;
 
 }

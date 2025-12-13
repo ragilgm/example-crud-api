@@ -3,6 +3,8 @@ package com.example.crud_api.controller;
 
 import com.example.crud_api.dto.UserRegisterRequestDTO;
 import com.example.crud_api.dto.UserResponseDTO;
+import com.example.crud_api.dto.UserUpdateRequestDTO;
+import com.example.crud_api.dto.UserUpdateStatusRequestDTO;
 import com.example.crud_api.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -41,4 +43,25 @@ public class UserController {
     public ResponseEntity<List<UserResponseDTO>> getByUsername(@RequestParam("fullName") String fullName){
         return userService.getUserByQuery(fullName);
     }
+
+    
+    @PutMapping("/{id}")
+    public void updateUser(@PathVariable("id") Long id ,@RequestBody UserUpdateRequestDTO request){
+        userService.updateUser(id,request);
+    }
+
+    @PatchMapping("/{id}")
+    public void updateStatusUser(@PathVariable("id") Long id ,@RequestBody UserUpdateStatusRequestDTO request){
+        userService.updateStatusUser(id,request);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable("id") Long id){
+        userService.deleteUser(id);
+       return ResponseEntity.noContent().build();
+    }
+
+
+
+
 }
