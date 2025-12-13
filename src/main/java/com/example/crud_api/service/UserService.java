@@ -154,8 +154,10 @@ public class UserService {
     public void deleteUser(Long id){
         // mencari data user nya terlebih dulu
         // update data user
-         userRepository.findByIdAndIsDelFalse(id).ifPresent(userRepository::delete);
+        // untuk menghapus data
+//         userRepository.findByIdAndIsDelFalse(id).ifPresent(userRepository::delete);
         // mencari data user nya terlebih dulu
+        // hapus data dengan flag
         userRepository.findByIdAndIsDelFalse(id).ifPresent(user-> {
             user.setIsDel(Boolean.TRUE);
             // update data user
