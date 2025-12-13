@@ -8,7 +8,6 @@ import com.example.crud_api.dto.UserUpdateStatusRequestDTO;
 import com.example.crud_api.entity.User;
 import com.example.crud_api.exception.custom.NotFoundException;
 import com.example.crud_api.exception.custom.ValidationException;
-import com.example.crud_api.infrastructure.exception.BusinessException;
 import com.example.crud_api.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
