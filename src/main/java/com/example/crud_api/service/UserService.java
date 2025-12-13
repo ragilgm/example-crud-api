@@ -94,7 +94,8 @@ public class UserService {
         }
 
 
-        return ResponseEntity.notFound().build();
+//        return ResponseEntity.notFound().build();
+        throw new NotFoundException("data tidak di temukan");
     }
 
 
