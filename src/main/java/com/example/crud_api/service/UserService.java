@@ -103,8 +103,6 @@ public class UserService {
         if(!users.isEmpty()){
 
             List<UserResponseDTO> userResponse =  users.stream().map(data-> {
-
-
                 UserResponseDTO userResp = new UserResponseDTO();
                 BeanUtils.copyProperties(data,userResp);
                 return userResp;
@@ -126,29 +124,26 @@ public class UserService {
         }
 
         // mencari data user nya terlebih dulu
-        userRepository.findByIdAndIsDelFalse(id).ifPresent(user-> {
-            user.setFullName(request.getFullName());
-            user.setLastname(request.getLastname());
-            user.setAge(request.getAge());
-            // update data user
-            userRepository.save(user);
-        });
+        User user = userRepository.findByIdAndIsDelFalse(id).orElseThrow(()-> new NotFoundException("data user tidak di temukan"));
+        user.setFullName(request.getFullName());
+        user.setLastname(request.getLastname());
+        user.setAge(request.getAge());
+        // update data user
+        userRepository.save(user);
 
     }
 
 
     public void updateStatusUser(Long id, UserUpdateStatusRequestDTO request){
         if(Objects.isNull(id)){
-            return;
+            throw new ValidationException("data tidak boleh kosong");
         }
 
         // mencari data user nya terlebih dulu
-        userRepository.findByIdAndIsDelFalse(id).ifPresent(user-> {
-            user.setStatus(request.getStatus());
-            // update data user
-            userRepository.save(user);
-        });
-
+        User user = userRepository.findByIdAndIsDelFalse(id).orElseThrow(()-> new NotFoundException("data user tidak di temukan"));
+        user.setStatus(request.getStatus());
+        // update data user
+        userRepository.save(user);
     }
 
     public void deleteUser(Long id){
@@ -158,10 +153,8 @@ public class UserService {
 //         userRepository.findByIdAndIsDelFalse(id).ifPresent(userRepository::delete);
         // mencari data user nya terlebih dulu
         // hapus data dengan flag
-        userRepository.findByIdAndIsDelFalse(id).ifPresent(user-> {
-            user.setIsDel(Boolean.TRUE);
-            // update data user
-            userRepository.save(user);
-        });
+        User user = userRepository.findByIdAndIsDelFalse(id).orElseThrow(()-> new NotFoundException("data user is not found"));
+        user.setIsDel(Boolean.TRUE);
+        userRepository.save(user);
     }
 }
